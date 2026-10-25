@@ -1,9 +1,16 @@
 {
   "name": "YouTube Transcript Copier",
   "description": "Copy YouTube transcripts with one click",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "manifest_version": 3,
-  "permissions": ["activeTab", "scripting", "storage", "clipboardWrite", "tabs", "offscreen"],
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage",
+    "clipboardWrite",
+    "tabs",
+    "offscreen"
+  ],
   "action": {
     "default_popup": "popup.html",
     "default_icon": {
@@ -23,8 +30,12 @@
   },
   "content_scripts": [
     {
-      "matches": ["https://www.youtube.com/*"],
-      "js": ["content.js"]
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ]
     }
   ],
   "host_permissions": [
@@ -33,8 +44,13 @@
   "options_page": "options.html",
   "web_accessible_resources": [
     {
-      "resources": ["offscreen.html", "offscreen.js"],
-      "matches": ["https://www.youtube.com/*"]
+      "resources": [
+        "offscreen.html",
+        "offscreen.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
     }
   ]
-} 
+}
