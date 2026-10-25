@@ -1,0 +1,36 @@
+#!/usr/bin/env bash
+set -e
+
+# Allow skipping via environment variable
+if [ "$SKIP_BUMP" = "1" ] || [ "$CI" = "true" ]; then
+  exit 0
+fi
+
+# Skip during initial commit (before HEAD exists)
+if ! git rev-parse --verify HEAD >/dev/null 2>&1; then
+  exit 0
+fi
+
+# Get staged files
+STAGED_FILES=$(git diff --cached --name-only)
+
+# If nothing staged, exit
+if [ -z "$STAGED_FILES" ]; then
+  exit 0
+fi
+
+# If only version or meta files are staged, don't auto-bump again
+NON_VERSION_FILES=$(echo "$STAGED_FILES" | grep -v -E '^(manifest\.json|package\.json|package-lock\.json)$' || true)
+if [ -z "$NON_VERSION_FILES" ]; then
+  exit 0
+fi
+
+# Check if version was already manually bumped in this commit
+if git diff --cached manifest.json 2>/dev/null | grep -q '+"version":'; then
+  exit 0
+fi
+
+# Perform automatic patch bump
+NEW_VERSION=$(node scripts/bump-version.js patch)
+git add manifest.json package.json
+echo "🔄 [Auto-version] Bumped extension version to v$NEW_VERSION"

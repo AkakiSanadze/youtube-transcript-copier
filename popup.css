@@ -1,0 +1,66 @@
+body {
+  font-family: 'Roboto', Arial, sans-serif;
+  width: 300px;
+  padding: 10px;
+  background-color: #f9f9f9;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h1 {
+  font-size: 18px;
+  margin-bottom: 15px;
+  color: #212121;
+  text-align: center;
+}
+
+.btn {
+  background-color: #ff0000;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+  margin-top: 10px;
+}
+
+.btn:hover {
+  background-color: #cc0000;
+}
+
+.btn:disabled {
+  background-color: #cccccc;
+  cursor: not-allowed;
+}
+
+#status-message {
+  min-height: 20px;
+  margin: 10px 0;
+  font-size: 14px;
+  color: #555;
+  text-align: center;
+}
+
+.success {
+  color: #4CAF50 !important;
+}
+
+.error {
+  color: #F44336 !important;
+}
+
+/* Add styles for warning messages */
+.warning {
+  color: #856404;
+  background-color: #fff3cd;
+  border: 1px solid #ffeeba;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 4px;
+} 

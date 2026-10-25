@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Transcript Copier Options</title>
+  <style>
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 20px;
+      background-color: #f9f9f9;
+      color: #333;
+    }
+    h1 {
+      color: #ff0000;
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .option-section {
+      margin-bottom: 30px;
+      padding: 20px;
+      background-color: white;
+      border-radius: 8px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    h2 {
+      margin-top: 0;
+      color: #333;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin: 15px 0 5px;
+      font-weight: 500;
+    }
+    input[type="checkbox"] {
+      margin-right: 10px;
+    }
+    button {
+      background-color: #ff0000;
+      color: white;
+      border: none;
+      padding: 10px 15px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 500;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #cc0000;
+    }
+    .status {
+      margin-top: 15px;
+      padding: 10px;
+      border-radius: 4px;
+      display: none;
+    }
+    .success {
+      background-color: #e6f4ea;
+      color: #137333;
+    }
+    .footer {
+      margin-top: 30px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <h1>YouTube Transcript Copier Options</h1>
+  
+  <div class="option-section">
+    <h2>Format Settings</h2>
+    <label>
+      <input type="checkbox" id="remove-timestamps" checked>
+      Remove timestamps from transcript
+    </label>
+    
+    <label>
+      <input type="checkbox" id="include-video-title">
+      Include video title in copied text
+    </label>
+    
+    <label>
+      <input type="checkbox" id="include-video-url">
+      Include video URL in copied text
+    </label>
+  </div>
+  
+  <div class="option-section">
+    <h2>Notification Settings</h2>
+    <label>
+      <input type="checkbox" id="show-notification" checked>
+      Show notification when transcript is copied
+    </label>
+  </div>
+  
+  <button id="save-options">Save Options</button>
+  <div id="status-message" class="status"></div>
+  
+  <div class="footer">
+    <p>YouTube Transcript Copier v1.0</p>
+    <p>This extension allows you to copy YouTube transcripts with one click.</p>
+  </div>
+  
+  <script src="options.js"></script>
+</body>
+</html> 

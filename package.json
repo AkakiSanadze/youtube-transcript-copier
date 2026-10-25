@@ -1,0 +1,21 @@
+{
+  "name": "youtube-transcript-copier",
+  "version": "1.0.2",
+  "description": "Chrome Extension to copy YouTube video transcripts with a single click",
+  "type": "module",
+  "scripts": {
+    "bump": "node scripts/bump-version.js patch",
+    "bump:patch": "node scripts/bump-version.js patch",
+    "bump:minor": "node scripts/bump-version.js minor",
+    "bump:major": "node scripts/bump-version.js major",
+    "pack": "node scripts/pack.js",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
+  },
+  "keywords": [
+    "chrome-extension",
+    "youtube",
+    "transcript"
+  ],
+  "author": "Akaki Sanadze",
+  "license": "MIT"
+}
